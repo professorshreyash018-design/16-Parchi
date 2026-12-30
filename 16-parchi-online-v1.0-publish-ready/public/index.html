@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c3b">
+  <meta name="description" content="Play 16 Parchi Online with friends. Create a room, pass your parchis and call DHAPP!">
+  <title>16 Parchi Online</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="shell">
+  <header>
+    <a class="brand" href="/" aria-label="16 Parchi Online home"><span class="logo">16</span><span><b>PARCHI ONLINE</b><small>THE CLASSIC PAPER GAME · ONLINE</small></span></a>
+    <span class="live"><i></i> LIVE MULTIPLAYER</span>
+  </header>
+
+  <section id="welcome" class="welcome">
+    <div class="intro">
+      <p class="eyebrow">PICK. PASS. MATCH. DHAPP!</p>
+      <h1>Ready for a<br><em>parchi showdown?</em></h1>
+      <p>Create a room for your group or join a public room. Invite friends with a six-character code and play together.</p>
+      <div class="feature-row"><span>✦ Private parchis</span><span>↗ Live passing</span><span>★ Scoreboard</span></div>
+    </div>
+    <div class="panel">
+      <label for="nickname">YOUR NICKNAME</label>
+      <input id="nickname" maxlength="18" placeholder="Enter a nickname" value="Player">
+      <label for="capacity">PLAYERS IN YOUR ROOM</label>
+      <select id="capacity"><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8">8 players</option></select>
+      <label>ROOM TYPE</label>
+      <div class="segmented"><button id="public-choice" class="active" type="button">Public</button><button id="private-choice" type="button">Private</button></div>
+      <button id="create" class="primary">＋ Create a room</button>
+      <div class="or"><span></span> OR JOIN WITH A CODE <span></span></div>
+      <label for="roomcode">ROOM CODE</label>
+      <input id="roomcode" maxlength="6" placeholder="6-CHARACTER CODE" class="code">
+      <button id="join" class="secondary full">Join room <b>→</b></button>
+      <p id="entry-error" class="error" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="public-browser" class="browser">
+    <div class="browser-head"><div><p class="eyebrow">FIND YOUR NEXT GAME</p><h2>Public rooms</h2></div><button id="refresh" class="ghost small">↻ Refresh</button></div>
+    <div id="public-rooms" class="room-list"><div class="empty-room">Loading public rooms...</div></div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="gamebar">
+      <div><span class="eyebrow">YOUR ROOM CODE</span><h2 id="room-code">------</h2><small id="room-type">PUBLIC ROOM</small></div>
+      <button id="copy" class="secondary small">Copy code</button>
+      <button id="leave" class="ghost small">Leave room</button>
+    </div>
+    <div class="status"><span class="dot"></span><span id="status-text">Waiting for players...</span></div>
+    <div id="deal-progress" class="progress hidden"><div id="progress-fill"></div></div>
+    <div class="table-wrap">
+      <div class="table">
+        <div class="table-center"><span class="sun">✦</span><b>16 PARCHI</b><small id="category">LOBBY</small></div>
+        <div id="players" class="players"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div><h3>Your parchis</h3><p id="hand-hint">Your cards are private. Tap one to select it.</p></div>
+      <button id="hide" class="ghost small">Hide parchis</button>
+    </div>
+    <div id="hand" class="hand"><div class="empty">Your parchis will appear here after the host starts the game.</div></div>
+    <div class="actions">
+      <button id="pass" class="secondary" disabled>Pass selected parchi →</button>
+      <button id="dhapp" class="gold" disabled>DHAPP! ★</button>
+      <button id="start" class="primary host-button hidden">Deal parchis</button>
+      <button id="next-round" class="primary host-button hidden">Start next round ↻</button>
+    </div>
+    <div class="scorebox"><div class="score-head"><h3>Player scores</h3><span>Correct DHAPP: +10 · Incorrect: −2</span></div><div id="scores">No scores yet.</div></div>
+    <div class="rules"><b>How to play this digital version</b><p>Everyone receives the same number of parchis. Each player selects one to pass clockwise. The pass happens together when everyone has selected. Collect matching words and call DHAPP! The host can start another round after a winner is declared.</p></div>
+  </section>
+
+  <footer><span>16 PARCHI ONLINE</span><span>Version 1.0 · Web release</span></footer>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
